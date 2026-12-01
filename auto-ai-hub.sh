@@ -177,7 +177,7 @@ for i in "$@"; do
       shift # past argument=value
       ;;    
     
-    -l=*|--TLD=*)
+    -L=*|--TLD=*)
 
       if [[ "${i#*=}" =~ ^[a-zA-Z0-9_.-]+$ ]]; then
       SUFFIXHOSTNAME="${i#*=}"
@@ -278,8 +278,8 @@ case $OperatingSystem in
 
   "RED HAT ENTERPRISE LINUX")
     $echolog "Detected Red Hat operating system"    
-    dnf update -y
-    dnf upgrade -y
+    dnf update -y --nobest
+    dnf upgrade -y --nobest
     sudo dnf config-manager --set-enabled crb
     dnf install -y epel-release
     dnf install -y --nogpgcheck curl wget vim unzip openssl git haveged net-tools certbot openssl
