@@ -6,13 +6,14 @@ hubversion="2609.0.1"
 PREFIXHOSTNAME="auto-ai-hub"
 VERBOSE=0
 CREDLIC=0
+AUTHCODE=0
 SKIPDOCKER=0
 TRACE=0
 PORTLIC="6200"
 HOSTLIC="127.0.0.1"
 CombinedHostname=""
 SUFFIXHOSTNAME="local"
-AUTHCODE=""
+
 
 #FUNCTIONS
 #DOCUMENTATION
@@ -463,7 +464,7 @@ if [ "$CREDLIC" -eq 1 ]; then
     sed -i "s/LICENSE_UNIT_MANAGER_USER_NAME=/LICENSE_UNIT_MANAGER_USER_NAME=${LicenseUser}/g" "${HOMEDIRECTORY}"/prod/.env
     sed -i "s/LICENSE_PROXY_MODE=on_prem/LICENSE_PROXY_MODE=altair_one/g" "${HOMEDIRECTORY}"/prod/.env
     sed -i "s/LICENSE_UNIT_MANAGER_PASSWORD=/LICENSE_UNIT_MANAGER_PASSWORD=${LicenseUserPassword}/g" "${HOMEDIRECTORY}"/prod/.env
-elif [ "$AUTHCODE" -eq 1  ]; then
+elif [ "${AUTHCODE}" -eq 1  ]; then
 	#Altair Auth Code
 	echo "Installing Altair Auth Code"
 	sleep 1
