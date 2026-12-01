@@ -177,7 +177,7 @@ for i in "$@"; do
       shift # past argument=value
       ;;    
     
-    -l=*|--TLD=*)
+    -L=*|--TLD=*)
 
       if [[ "${i#*=}" =~ ^[a-zA-Z0-9_.-]+$ ]]; then
       SUFFIXHOSTNAME="${i#*=}"
