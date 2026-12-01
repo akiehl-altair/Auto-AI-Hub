@@ -1,8 +1,8 @@
-#!/bin/bash
-#set -o errexit -o pipefail -o noclobber -o nounset -o posix
-
+#!/usr/bin/env bash
+#CONFIGURATION:
+hubversion="2609.0.1"
+####################### DO NOT EDIT BELOW THIS LINE #######################
 #VARIABLES
-hubversion="2026.1.2"
 PREFIXHOSTNAME="auto-ai-hub"
 VERBOSE=0
 CREDLIC=0
