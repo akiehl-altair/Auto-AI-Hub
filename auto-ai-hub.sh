@@ -224,7 +224,7 @@ for i in "$@"; do
         echo 'For the version number you are only allowed to use numbers and period 0-9 .'
         exit 1
       fi
-	  wget --spider "https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip" || eval "$(echo Could not locate https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-"${hubversion}"-docker-compose-template-prod.zip; exit 1)"
+	  wget --spider "https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip" || eval "$(echo "Could not locate https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip"; exit 1)"
 	  echo "Version located successfully."
       shift # past argument=value
       ;;    
