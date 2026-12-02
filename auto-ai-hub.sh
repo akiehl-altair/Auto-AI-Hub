@@ -46,7 +46,7 @@ function helpfile () {
       echo ' -u, --username=<username>          MANDATORY. Specify the linux username that will operate the AI-Hub'
       echo ' -p, --password=<aihub_password>    MANDATORY. Admin password cannot contain special characters or spaces'
       echo ' -w, --webprefix=<string>           MANDATORY. Unique subdomain webaddress prefix to URL for AI-Hub'          
-      echo ' -d, --directory=<path>             The directory to install into, by default will install to user\'s home folder'
+      echo ' -d, --directory=<path>             The directory to install into, by default will install to user home folder'
       echo " -H, --hostname=<hostname>          This is the hostname to the license server. Defaults to ${HOSTLIC}"
       echo " -P, --port=<port>                  Network port number for the license server.  Defaults to ${PORTLIC}"    
       echo ' -L, --TLD=<string>                 Use real fully qualified domain. Ex: "example.com" or "school.edu".  Defaults to simply ".local"'          
