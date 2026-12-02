@@ -410,7 +410,6 @@ exit 1
 $echolog "Enabling services"
 systemctl enable --now docker
 systemctl enable --now haveged
-systemctl start certbot-renew.timer
 usermod -a -G docker "${AIHUBUSER}"
 
 dockerver=$(docker --version | cut -d " " -f 3 | sed 's/,$//')
