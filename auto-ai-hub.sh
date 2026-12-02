@@ -23,11 +23,12 @@ function startsplash () {
 printf "\n"
 echo "Auto-AI-Hub Setup script"
 echo "SIEMENS - Anthony Kiehl"
+echo "Version 2.1 - 12/2/26 Feature Update"
 echo "Version 2.0 - 11/5/26 Prod Release"
 echo "Version 1.2 - 8/5/26 Feature Update"
 echo "Version 1.0 - 6/9/26 Initial Release"
 echo "Special thanks to: Helge H, Sebastian L, Geetha T"
-echo "Auto-AI-hub version ${hubversion}"
+echo "Auto-AI-hub version "
 echo "License: AGPL 3.0 or better"
 echo "======================================================================"
 sleep 1
@@ -45,14 +46,15 @@ function helpfile () {
       echo ' -u, --username=<username>          MANDATORY. Specify the linux username that will operate the AI-Hub'
       echo ' -p, --password=<aihub_password>    MANDATORY. Admin password cannot contain special characters or spaces'
       echo ' -w, --webprefix=<string>           MANDATORY. Unique subdomain webaddress prefix to URL for AI-Hub'          
-      echo ' -d, --directory=<path>             The directory to install into, by default will install to home folder'
-      echo ' -H, --hostname=<hostname>          This is the hostname to the license server. Defaults to 127.0.0.1'
-      echo ' -P, --port=<port>                  Network port number for the license server.  Defaults to 6200'    
+      echo ' -d, --directory=<path>             The directory to install into, by default will install to user\'s home folder'
+      echo " -H, --hostname=<hostname>          This is the hostname to the license server. Defaults to ${HOSTLIC}"
+      echo " -P, --port=<port>                  Network port number for the license server.  Defaults to ${PORTLIC}"    
       echo ' -L, --TLD=<string>                 Use real fully qualified domain. Ex: "example.com" or "school.edu".  Defaults to simply ".local"'          
       echo ' -c, --credentials                  Prompts user for license login.  Ignores license hostname and port'
       echo ' -a, --auth                         Enables auth code license.  Ignores credentials, license, hostname and port'
       echo ' -s, --skipdocker                   Skips the docker installation'
       echo ' -v, --verbose                      Run the command with extra output'
+      echo " -V, --version                      Specify exact version of hub.  Defaults to ${hubversion}"	  
       echo ' -t, --trace                        Run the command with trace ouput'
       echo ' -h, --help                         Displays this help document as output'
       echo 'Examples:'
@@ -213,7 +215,24 @@ for i in "$@"; do
       VERBOSE=1
       shift # past argument with no value
       ;;
+	  
+    -V=*|--version=*)
 
+      if [[ "${i#*=}" =~ ^[0-9_.]+$ ]]; then
+      hubversion="${i#*=}"
+      else
+        echo 'For the version number you are only allowed to use numbers and period 0-9 .'
+        exit 1
+      fi
+	  if [ wget --spider https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip ]; then
+	    echo "Version located successfully."
+	  else
+	    echo "Could not locate https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip"
+		exit 1
+	  fi
+      shift # past argument=value
+      ;;    
+  
     -t|--trace)
       TRACE=1
       shift # past argument with no value
