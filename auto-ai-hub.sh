@@ -402,7 +402,7 @@ $echolog "Docker version $dockerver"
 #download and install ai-hub via automation
 
 $echolog "Downloading and installing AI-Hub"
-$echolog "Downloading ${hubversion} from https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-2026.1.1-docker-compose-template-prod.zip"
+$echolog "Downloading ${hubversion} from https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-${hubversion}-docker-compose-template-prod.zip"
 wget -P "${HOMEDIRECTORY}" https://docs.rapidminer.com/assets/download/hub/rapidminer-ai-hub-"${hubversion}"-docker-compose-template-prod.zip --output-document="${HOMEDIRECTORY}"/rapidminer-ai-hub-"${hubversion}"-docker-compose-template-prod.zip
 $echolog "Extracting data"
 unzip -o "${HOMEDIRECTORY}"/rapidminer-ai-hub-"${hubversion}"-docker-compose-template-prod.zip -d "${HOMEDIRECTORY}"
