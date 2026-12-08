@@ -305,10 +305,10 @@ case $OperatingSystem in
 	  exit 1
 	fi
     { #try
-	  subscription-manager repos -y --enable codeready-builder-for-rhel-9-$(arch)-rpms
+	  subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
 	  sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 	} || { #catch
-      subscription-manager repos -y --enable rhel-10-for-$(arch)-extensions-rpms
+      subscription-manager repos --enable rhel-10-for-$(arch)-extensions-rpms
       dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm	
 	}  
 	dnf install -y epel-release
