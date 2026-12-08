@@ -304,10 +304,14 @@ case $OperatingSystem in
 	  echo "Need Redhat Entitlement to continue, please use subscription-manager utility."
 	  exit 1
 	fi
+    { #try
+	sudo subscription-manager repos --enable=codeready-builder-for-rhel-9-$(arch)-rpms
+	} || { #catch
+    sudo subscription-manager repos --enable=codeready-builder-for-rhel-10-$(arch)-rpms
+	} 
+	dnf install -y epel-release
     dnf update -y --nobest
     dnf upgrade -y --nobest
-    sudo dnf config-manager --set-enabled crb
-    dnf install -y epel-release
     dnf install -y --nogpgcheck curl wget vim unzip openssl git haveged net-tools certbot openssl
     if [ "${SKIPDOCKER}" = 0 ]; then     
       $echolog "Attempting to install docker"
