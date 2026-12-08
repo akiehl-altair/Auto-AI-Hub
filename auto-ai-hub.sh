@@ -298,7 +298,7 @@ case $OperatingSystem in
 
   "RED HAT ENTERPRISE LINUX")
     $echolog "Detected Red Hat operating system"
-	if rhsmcertd; then
+    if subscription-manager refresh; then
 	  $echolog "Detected Entitlement registration."
 	else
 	  echo "Need Redhat Entitlement to continue, please use subscription-manager utility."
