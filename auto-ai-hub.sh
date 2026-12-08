@@ -315,15 +315,15 @@ case $OperatingSystem in
     dnf update -y --nobest
     dnf upgrade -y --nobest
     dnf install -y --nobest --nogpgcheck curl wget vim unzip openssl git 
-	dnf install -y --nobest --nogpgcheck haveged net-tools certbot openssl
+	dnf install -y --nobest --nogpgcheck haveged net-tools openssl
 	dnf install -y kernel-modules-extra
+	dnf -y install dnf-plugins-core
     if [ "${SKIPDOCKER}" = 0 ]; then     
       $echolog "Attempting to install docker"
       dnf remove -y docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine podman runc
-      dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-      sed -i 's/rhel/centos/g' /etc/yum.repos.d/docker-ce.repo
+	  dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
       dnf update -y
-      dnf install -y --nogpgcheck docker-ce docker-ce-cli containerd.io
+      dnf install -y --nogpgcheck docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
       $echolog "Installed docker compose on RHEL"
     else
      $echolog "Docker was not reinstalled because SKIPDOCKER was set"
