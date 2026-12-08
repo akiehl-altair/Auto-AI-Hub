@@ -297,7 +297,13 @@ $echolog "${OperatingSystem} detected"
 case $OperatingSystem in
 
   "RED HAT ENTERPRISE LINUX")
-    $echolog "Detected Red Hat operating system"    
+    $echolog "Detected Red Hat operating system"
+	if rhsmcertd; then
+	  $echolog "Detected Entitlement registration."
+	else
+	  echo "Need Redhat Entitlement to continue, please use subscription-manager utility."
+	  exit 1
+	fi
     dnf update -y --nobest
     dnf upgrade -y --nobest
     sudo dnf config-manager --set-enabled crb
