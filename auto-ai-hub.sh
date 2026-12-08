@@ -314,7 +314,9 @@ case $OperatingSystem in
 	dnf install -y epel-release
     dnf update -y --nobest
     dnf upgrade -y --nobest
-    dnf install -y --nogpgcheck curl wget vim unzip openssl git haveged net-tools certbot openssl
+    dnf install -y --nobest --nogpgcheck curl wget vim unzip openssl git 
+	dnf install -y --nobest --nogpgcheck haveged net-tools certbot openssl
+	dnf install -y kernel-modules-extra
     if [ "${SKIPDOCKER}" = 0 ]; then     
       $echolog "Attempting to install docker"
       dnf remove -y docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine podman runc
